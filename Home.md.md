@@ -79,3 +79,14 @@ You can add confirmable and others in the User model itself, like usual for devi
 ```
 include DeviseTokenAuth::Concerns::User
 ```
+
+Now there is a route conflict since, native devise routes and devise_token_auth routes use the same names.
+So we make this change to the routes.rb file.
+
+```
+namespace :api do
+    scope :v1 do
+      mount_devise_token_auth_for 'User', at: 'auth'
+    end
+  end
+```
