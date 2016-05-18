@@ -71,3 +71,9 @@ config.middleware.use Rack::Cors do
 ```
 
 At the end of all this, making a request to authenticate a user from an external domain, with auth token should work
+
+Manually add the following line to the User model
+
+```
+include DeviseTokenAuth::Concerns::User
+```
